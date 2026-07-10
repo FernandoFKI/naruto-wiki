@@ -1,0 +1,134 @@
+/* ============================================================
+   manga-tema.css — deixa o SITE INTEIRO com cara de manga.
+   carrega POR ULTIMO no header (depois de style/additions/dark-mode).
+
+   1) troca as variaveis de cor -> paleta muda em tudo de uma vez
+   2) mete borda grossa + sombra dura nos blocos (o "traco" do manga)
+   ============================================================ */
+
+/* ---------- TEMA CLARO = TINTA (preto e branco) ---------- */
+:root {
+  --cor-principal:        #16130c;
+  --cor-principal-escura: #000000;
+  --cor-principal-clara:  #44403a;
+  --cor-overlay:          rgba(20,18,12,.55);
+
+  --cor-fundo:        #e7dfcd;
+  --cor-fundo-escuro: #16130c;
+  --cor-texto:        #16130c;
+  --cor-texto-leve:   #5b5345;
+  --cor-borda:        #16130c;
+  --cor-white:        #f7f2e7;
+  --cor-card:         #f7f2e7;
+
+  --sombra-card: 4px 4px 0 #16130c;
+  --raio: 3px;
+}
+body:not(.dark) .header-banner img { filter: grayscale(1) contrast(1.05); }
+
+/* ---------- TEMA ESCURO = CHAKRA (laranja) ---------- */
+body.dark {
+  --cor-principal:        #e8520a;
+  --cor-principal-escura: #b33d00;
+  --cor-principal-clara:  #ff7a33;
+  --cor-overlay:          rgba(8,6,4,.66);
+
+  --cor-fundo:        #0d0c0b;
+  --cor-fundo-escuro: #000000;
+  --cor-texto:        #f4efe4;
+  --cor-texto-leve:   #9a948c;
+  --cor-borda:        #000000;
+  --cor-white:        #15130f;
+  --cor-card:         #15130f;
+
+  --sombra-card: 4px 4px 0 #000;
+  --raio: 3px;
+}
+
+/* ============================================================
+   TRACO DE QUADRINHO: borda grossa + sombra dura nos blocos.
+   uso !important porque o additions.css seta border:1px no atalho.
+   ============================================================ */
+.char-card,
+.lista-card,
+.category-card,
+.featured-article,
+.infobox,
+.sumario,
+.sidebar-widget,
+.welcome-block,
+.avaliacao-section {
+  border: 3px solid var(--cor-borda) !important;
+  box-shadow: var(--sombra-card) !important;
+  border-radius: var(--raio) !important;
+}
+
+/* hover dos cards: salta com sombra dura laranja (igual a home) */
+.char-card, .lista-card { transition: transform .16s ease, box-shadow .16s ease; }
+.char-card:hover,
+.lista-card:hover {
+  transform: translate(-3px,-3px) !important;
+  box-shadow: 6px 6px 0 var(--cor-principal) !important;
+}
+
+/* titulo da pagina vira um banner inclinado, tipo capa */
+.page-header h2 {
+  display: inline-block;
+  background: var(--cor-principal);
+  color: var(--cor-white);
+  padding: 5px 16px 7px;
+  transform: skewX(-6deg);
+  box-shadow: 4px 4px 0 var(--cor-borda);
+  border-radius: var(--raio);
+}
+.page-header h2 > * { display: inline-block; transform: skewX(6deg); }
+
+/* titulos de widget e infobox: faixa com borda embaixo */
+.infobox-title,
+.widget-title { border-bottom: 3px solid var(--cor-borda) !important; }
+
+/* titulo de secao do artigo mais forte */
+.article-section-title { border-bottom-width: 3px !important; }
+.article-subsection { border-left-width: 4px !important; }
+
+/* item de jutsu na ficha */
+.jutsu-list li { border-left-width: 4px !important; }
+
+/* ============================================================
+   BUSCA estilo painel
+   ============================================================ */
+.search-bar-wrapper { border-bottom: 3px solid var(--cor-borda); box-shadow: none; }
+.search-input { border-width: 2px !important; }
+.search-btn   { border: 2px solid var(--cor-borda); border-left: none; }
+
+/* filtros (Todos / Konoha / ...) */
+.filter-btn { border-width: 2px !important; box-shadow: 2px 2px 0 var(--cor-borda); }
+.filter-btn.active { box-shadow: 2px 2px 0 var(--cor-borda); }
+
+/* paginacao seguindo as variaveis */
+.pag-btn { border-width: 2px !important; }
+.pag-btn:hover,
+.pag-btn.ativo { background: var(--cor-principal); border-color: var(--cor-borda); color: var(--cor-white); }
+
+/* botao favoritar / voltar na pagina do personagem */
+.page-actions a,
+.page-actions button {
+  border: 2px solid var(--cor-borda) !important;
+  box-shadow: 3px 3px 0 var(--cor-borda);
+  border-radius: var(--raio);
+  transition: transform .14s ease, box-shadow .18s ease;
+}
+.page-actions a:hover,
+.page-actions button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--cor-borda); }
+
+/* rodape com faixa grossa em cima */
+.site-footer { border-top: 4px solid var(--cor-principal); }
+
+/* ============================================================
+   ICONES da barra lateral esquerda (home, personagens, etc)
+   no tema escuro ficavam quase invisiveis (cinza no preto).
+   ============================================================ */
+.sidebar-left .sf-link        { color: var(--cor-texto) !important; }
+.sidebar-left .sf-link svg    { stroke: var(--cor-texto) !important; }  /* forca direto no traco do svg */
+.sidebar-left .sf-link:hover      { color: var(--cor-principal) !important; }
+.sidebar-left .sf-link:hover svg  { stroke: var(--cor-principal) !important; }

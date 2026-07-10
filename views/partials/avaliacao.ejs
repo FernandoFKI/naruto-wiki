@@ -1,0 +1,24 @@
+<section class="avaliacao-section" id="avaliacao">
+  <p class="avaliacao-pergunta">Este artigo foi útil?</p>
+  <section class="avaliacao-acoes">
+    <form action="/avaliar" method="POST" style="display:inline;">
+      <input type="hidden" name="slug" value="<%= artigo_slug %>" />
+      <input type="hidden" name="util" value="1" />
+      <button type="submit" class="avaliacao-btn avaliacao-btn--sim <%= avaliacao_usuario === true ? 'ativo' : '' %>">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017a2 2 0 01-1.789-1.106L5 10H3V5a2 2 0 012-2h3.5"/></svg>
+        Sim <span><%= totalUtil %></span>
+      </button>
+    </form>
+    <form action="/avaliar" method="POST" style="display:inline;">
+      <input type="hidden" name="slug" value="<%= artigo_slug %>" />
+      <input type="hidden" name="util" value="0" />
+      <button type="submit" class="avaliacao-btn avaliacao-btn--nao <%= avaliacao_usuario === false ? 'ativo' : '' %>">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018a2 2 0 011.789 1.106L19 10h2v5a2 2 0 01-2 2h-3.5"/></svg>
+        Não <span><%= totalNaoUtil %></span>
+      </button>
+    </form>
+  </section>
+  <% if (!usuario) { %>
+  <p class="avaliacao-hint"><a href="/login">Entre</a> para avaliar este artigo.</p>
+  <% } %>
+</section>

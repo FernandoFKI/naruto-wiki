@@ -1,0 +1,306 @@
+<%- include('partials/header', { extraCss: '<link rel="stylesheet" href="/css/personagem.css" />' }) %>
+
+<main class="site-main">
+
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+
+    <header class="page-header">
+      <h2><%= personagem.nome %></h2>
+      <section class="page-actions">
+        <a href="/personagens" class="btn-action btn-secondary">Voltar</a>
+      </section>
+    </header>
+
+    <section class="article-layout">
+
+      <!-- ===================== INFOBOX ===================== -->
+      <aside class="infobox">
+        <header class="infobox-title">
+          <%= personagem.nome %>
+          <% if (personagem.nomeJapones) { %><small class="infobox-jp"><%= personagem.nomeJapones %></small><% } %>
+        </header>
+        <figure class="infobox-foto">
+          <img src="<%= personagem.thumb || '/assets/images/thumb-default.png' %>" alt="<%= personagem.nome %>" />
+          <figcaption><%= personagem.nome %> — <%= personagem.rank %></figcaption>
+        </figure>
+        <table class="infobox-table">
+          <tbody>
+            <% if (personagem.apelidos) { %><tr><th>Apelidos</th><td><%= personagem.apelidos %></td></tr><% } %>
+            <% if (personagem.status) { %><tr><th>Status</th><td><%= personagem.status %></td></tr><% } %>
+            <tr><th>Sexo</th><td><%= personagem.sexo %></td></tr>
+            <% if (personagem.idade) { %><tr><th>Idade</th><td><%= personagem.idade %></td></tr><% } %>
+            <tr><th>Nascimento</th><td><%= personagem.nascimento %></td></tr>
+            <tr><th>Altura</th><td><%= personagem.altura %></td></tr>
+            <tr><th>Peso</th><td><%= personagem.peso %></td></tr>
+            <% if (personagem.tipoSanguineo) { %><tr><th>Tipo sanguíneo</th><td><%= personagem.tipoSanguineo %></td></tr><% } %>
+            <tr><th>Aldeia</th><td><%= personagem.aldeiaNome %></td></tr>
+            <tr><th>Clã</th><td><%= personagem.cla %></td></tr>
+            <% if (personagem.equipe) { %><tr><th>Equipe</th><td><%= personagem.equipe %></td></tr><% } %>
+            <tr><th>Rank</th><td><%= personagem.rank %></td></tr>
+            <% if (personagem.chakra) { %><tr><th>Natureza</th><td><%= personagem.chakra %></td></tr><% } %>
+            <% if (personagem.kekkeiGenkai) { %><tr><th>Kekkei Genkai</th><td><%= personagem.kekkeiGenkai %></td></tr><% } %>
+            <% if (personagem.ocupacao) { %><tr><th>Ocupação</th><td><%= personagem.ocupacao %></td></tr><% } %>
+            <tr><th>Afiliação</th><td><%= personagem.afiliacao %></td></tr>
+            <% if (personagem.familia) { %><tr><th>Família</th><td><%= personagem.familia %></td></tr><% } %>
+            <% if (personagem.dubladores) { %><tr><th>Dubladores</th><td><%= personagem.dubladores %></td></tr><% } %>
+          </tbody>
+        </table>
+      </aside>
+
+      <!-- ===================== TEXTO DO ARTIGO ===================== -->
+      <section class="article-text">
+
+        <!-- SUMARIO (so mostra o link das secoes que existem) -->
+        <nav class="sumario" aria-label="Sumário">
+          <header class="sumario-titulo">Sumário</header>
+          <ol>
+            <li><a href="#biografia">Biografia</a></li>
+            <li><a href="#personalidade">Personalidade</a></li>
+            <% if (personagem.aparencia) { %><li><a href="#aparencia">Aparência</a></li><% } %>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <% if (personagem.naturezas && personagem.naturezas.length) { %><li><a href="#naturezas">Naturezas de Chakra</a></li><% } %>
+            <% if (personagem.transformacoes && personagem.transformacoes.length) { %><li><a href="#transformacoes">Transformações</a></li><% } %>
+            <% if (personagem.invocacoes && personagem.invocacoes.length) { %><li><a href="#invocacoes">Invocações</a></li><% } %>
+            <% if (personagem.equipamentos && personagem.equipamentos.length) { %><li><a href="#equipamentos">Equipamentos</a></li><% } %>
+            <% if (personagem.tecnicas && personagem.tecnicas.length) { %><li><a href="#tecnicas">Técnicas</a></li><% } %>
+            <% if (personagem.estatisticas) { %><li><a href="#estatisticas">Estatísticas</a></li><% } %>
+            <% if (personagem.arcos && personagem.arcos.length) { %><li><a href="#arcos">História</a></li><% } %>
+            <% if (personagem.relacionamentos && personagem.relacionamentos.length) { %><li><a href="#relacionamentos">Relacionamentos</a></li><% } %>
+            <% if (personagem.citacoes && personagem.citacoes.length) { %><li><a href="#citacoes">Citações</a></li><% } %>
+            <li><a href="#curiosidades">Curiosidades</a></li>
+            <% if (personagem.galeria && personagem.galeria.length) { %><li><a href="#galeria">Galeria</a></li><% } %>
+          </ol>
+        </nav>
+
+        <p class="article-intro"><%= personagem.intro %></p>
+
+        <!-- BIOGRAFIA -->
+        <section id="biografia">
+          <h3 class="article-section-title">Biografia</h3>
+          <% if (personagem.bioFases && personagem.bioFases.length) { %>
+            <% personagem.bioFases.forEach(fase => { %>
+              <h4 class="article-subsection"><%= fase.titulo %></h4>
+              <p><%= fase.texto %></p>
+            <% }) %>
+          <% } else { %>
+            <p><%= personagem.bio %></p>
+          <% } %>
+        </section>
+
+        <!-- PERSONALIDADE -->
+        <section id="personalidade">
+          <h3 class="article-section-title">Personalidade</h3>
+          <p><%= personagem.personalidade %></p>
+        </section>
+
+        <!-- APARENCIA (opcional) -->
+        <% if (personagem.aparencia) { %>
+        <section id="aparencia">
+          <h3 class="article-section-title">Aparência</h3>
+          <p><%= personagem.aparencia %></p>
+        </section>
+        <% } %>
+
+        <!-- HABILIDADES: por categoria se tiver, senao lista simples -->
+        <section id="habilidades">
+          <h3 class="article-section-title">Habilidades</h3>
+          <% if (personagem.habilidadesCat && personagem.habilidadesCat.length) { %>
+            <% personagem.habilidadesCat.forEach(cat => { %>
+              <h4 class="article-subsection"><%= cat.categoria %></h4>
+              <p><%= cat.texto %></p>
+            <% }) %>
+          <% } else if (personagem.habilidades && personagem.habilidades.length) { %>
+            <ul class="jutsu-list">
+              <% personagem.habilidades.forEach(h => { %>
+                <li><strong><%= h.nome %></strong><%= h.desc %></li>
+              <% }) %>
+            </ul>
+          <% } %>
+        </section>
+
+        <!-- NATUREZAS DE CHAKRA (opcional) -->
+        <% if (personagem.naturezas && personagem.naturezas.length) { %>
+        <section id="naturezas">
+          <h3 class="article-section-title">Naturezas de Chakra</h3>
+          <ul class="chip-list">
+            <% personagem.naturezas.forEach(nat => { %>
+              <li class="chip"><%= nat %></li>
+            <% }) %>
+          </ul>
+        </section>
+        <% } %>
+
+        <!-- TRANSFORMACOES (opcional) -->
+        <% if (personagem.transformacoes && personagem.transformacoes.length) { %>
+        <section id="transformacoes">
+          <h3 class="article-section-title">Transformações</h3>
+          <ul class="jutsu-list">
+            <% personagem.transformacoes.forEach(t => { %>
+              <li><strong><%= t.nome %></strong><%= t.desc %></li>
+            <% }) %>
+          </ul>
+        </section>
+        <% } %>
+
+        <!-- INVOCACOES (opcional) -->
+        <% if (personagem.invocacoes && personagem.invocacoes.length) { %>
+        <section id="invocacoes">
+          <h3 class="article-section-title">Invocações</h3>
+          <ul class="chip-list">
+            <% personagem.invocacoes.forEach(inv => { %>
+              <li class="chip"><%= inv %></li>
+            <% }) %>
+          </ul>
+        </section>
+        <% } %>
+
+        <!-- EQUIPAMENTOS (opcional) -->
+        <% if (personagem.equipamentos && personagem.equipamentos.length) { %>
+        <section id="equipamentos">
+          <h3 class="article-section-title">Equipamentos</h3>
+          <ul class="chip-list">
+            <% personagem.equipamentos.forEach(eq => { %>
+              <li class="chip"><%= eq %></li>
+            <% }) %>
+          </ul>
+        </section>
+        <% } %>
+
+        <!-- TECNICAS (tabela) (opcional) -->
+        <% if (personagem.tecnicas && personagem.tecnicas.length) { %>
+        <section id="tecnicas">
+          <h3 class="article-section-title">Técnicas</h3>
+          <div class="tabela-wrap">
+            <table class="tecnica-table">
+              <thead>
+                <tr><th>Nome</th><th>Classe</th><th>Rank</th><th>Tipo</th></tr>
+              </thead>
+              <tbody>
+                <% personagem.tecnicas.forEach(t => { %>
+                <tr>
+                  <td><%= t.nome %></td>
+                  <td><%= t.classe %></td>
+                  <td><span class="rank-badge rank-<%= (t.rank || '').toLowerCase() %>"><%= t.rank %></span></td>
+                  <td><%= t.tipo %></td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <% } %>
+
+        <!-- ESTATISTICAS (barras databook) (opcional) -->
+        <% if (personagem.estatisticas) { %>
+        <section id="estatisticas">
+          <h3 class="article-section-title">Estatísticas</h3>
+          <ul class="stat-bars">
+            <% Object.keys(personagem.estatisticas).forEach(function(attr) {
+                 var nota = personagem.estatisticas[attr];
+                 var pct = Math.max(0, Math.min(100, (nota / 5) * 100));
+            %>
+            <li class="stat-bar">
+              <span class="stat-bar-label"><%= attr %></span>
+              <span class="stat-bar-track"><span class="stat-bar-fill" style="width: <%= pct %>%"></span></span>
+              <span class="stat-bar-val"><%= nota %></span>
+            </li>
+            <% }) %>
+          </ul>
+        </section>
+        <% } %>
+
+        <!-- HISTORIA / ARCOS (opcional) -->
+        <% if (personagem.arcos && personagem.arcos.length) { %>
+        <section id="arcos">
+          <h3 class="article-section-title">História</h3>
+          <ul class="jutsu-list">
+            <% personagem.arcos.forEach(a => { %>
+              <li><strong><%= a.nome %></strong><%= a.desc %></li>
+            <% }) %>
+          </ul>
+        </section>
+        <% } %>
+
+        <!-- RELACIONAMENTOS (opcional) -->
+        <% if (personagem.relacionamentos && personagem.relacionamentos.length) { %>
+        <section id="relacionamentos">
+          <h3 class="article-section-title">Relacionamentos</h3>
+          <% personagem.relacionamentos.forEach(r => { %>
+            <h4 class="article-subsection"><%= r.nome %></h4>
+            <p><%= r.texto %></p>
+          <% }) %>
+        </section>
+        <% } %>
+
+        <!-- CITACOES (opcional) -->
+        <% if (personagem.citacoes && personagem.citacoes.length) { %>
+        <section id="citacoes">
+          <h3 class="article-section-title">Citações</h3>
+          <% personagem.citacoes.forEach(q => { %>
+            <blockquote class="citacao">“<%= q %>”</blockquote>
+          <% }) %>
+        </section>
+        <% } %>
+
+        <!-- CURIOSIDADES -->
+        <section id="curiosidades">
+          <h3 class="article-section-title">Curiosidades</h3>
+          <ul class="curiosidades-list">
+            <% personagem.curiosidades.forEach(c => { %>
+              <li><%= c %></li>
+            <% }) %>
+          </ul>
+        </section>
+
+        <!-- GALERIA (opcional) — imagem que nao existe some sozinha (onerror) -->
+        <% if (personagem.galeria && personagem.galeria.length) { %>
+        <section id="galeria">
+          <h3 class="article-section-title">Galeria</h3>
+          <div class="galeria-grid">
+            <% personagem.galeria.forEach(img => { %>
+              <figure class="galeria-item">
+                <img src="<%= img %>" alt="<%= personagem.nome %>" loading="lazy"
+                     onerror="this.closest('.galeria-item').style.display='none'" />
+              </figure>
+            <% }) %>
+          </div>
+        </section>
+        <% } %>
+
+      </section>
+
+    </section>
+
+  </article>
+
+  <aside class="sidebar-right" aria-label="Informações extras">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Sobre o Wiki</h4>
+      <ul class="widget-list">
+        <li><span>Artigos</span><strong><%= wikiStats.artigos %></strong></li>
+        <li><span>Usuários</span><strong><%= wikiStats.usuarios %></strong></li>
+      </ul>
+    </section>
+    <% if (relacionados.length > 0) { %>
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Personagens Relacionados</h4>
+      <ul class="widget-chars">
+        <% relacionados.forEach(r => { %>
+        <li>
+          <figure><img src="<%= r.thumb || '/assets/images/thumb-default.png' %>" alt="<%= r.nome %>" /></figure>
+          <a href="/personagem/<%= r.slug %>"><%= r.nome %></a>
+        </li>
+        <% }) %>
+      </ul>
+    </section>
+    <% } %>
+  </aside>
+
+</main>
+
+<%- include('partials/avaliacao', { artigo_slug, totalUtil, totalNaoUtil, avaliacao_usuario }) %>
+<%- include('partials/comentarios', { tipo, referencia, comentarios, totalComentarios }) %>
+
+<%- include('partials/footer') %>

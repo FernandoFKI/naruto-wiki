@@ -1,0 +1,60 @@
+  <footer class="site-footer">
+    <section class="footer-inner">
+      <section class="footer-brand">
+        <figure class="footer-logo">
+          <img src="/assets/images/narutowikilogo.png" alt="Naruto Wiki" />
+        </figure>
+        <p>Naruto Wiki — A Grande Enciclopédia Ninja</p>
+        <p class="footer-disclaimer">
+          Este wiki é um projeto de fãs e não possui afiliação oficial com
+          Masashi Kishimoto, Shueisha ou qualquer detentora dos direitos de Naruto.
+        </p>
+      </section>
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <section class="footer-col">
+          <h5>Conteúdo</h5>
+          <ul>
+            <li><a href="/personagens">Personagens</a></li>
+            <li><a href="/jutsus">Jutsus</a></li>
+            <li><a href="/aldeias">Aldeias</a></li>
+            <li><a href="/clas">Clãs</a></li>
+          </ul>
+        </section>
+        <section class="footer-col">
+          <h5>Comunidade</h5>
+          <ul>
+            <li><a href="#">Fórum</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Como contribuir</a></li>
+            <li><a href="#">Regras</a></li>
+          </ul>
+        </section>
+        <section class="footer-col">
+          <h5>Wiki</h5>
+          <ul>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Política de privacidade</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </section>
+      </nav>
+    </section>
+    <small class="footer-copy">
+      &copy; 2025 Naruto Wiki. Todo o conteúdo pertence aos seus respectivos autores.
+    </small>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <%- typeof extraJs !== 'undefined' ? extraJs : '' %>
+  <%- include('cookies') %>
+
+  <script>
+    const darkBtn = document.getElementById('dark-toggle');
+    if (localStorage.getItem('dark') !== '0') document.body.classList.add('dark');
+    darkBtn && darkBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('dark', document.body.classList.contains('dark') ? '1' : '0');
+    });
+  </script>
+</body>
+</html>

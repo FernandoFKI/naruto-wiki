@@ -1,0 +1,13 @@
+# dependencias
+node_modules/
+
+# segredos — NUNCA subir isso pro github
+.env
+
+# logs e lixo
+*.log
+npm-debug.log*
+.DS_Store
+
+# uploads gerados em runtime (descomenta se nao quiser versionar)
+# public/assets/images/

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar — Naruto Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+<body class="auth-page">
+
+  <section class="auth-bg">
+    <img src="/assets/images/header-banner.png" alt="" aria-hidden="true" />
+    <span class="auth-bg-overlay"></span>
+  </section>
+
+  <!-- MENU HAMBÚRGUER -->
+  <button class="auth-hamburger" id="auth-hamburger" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="auth-nav-panel" id="auth-nav-panel">
+    <header class="auth-nav-header">
+      <strong>Naruto Wiki</strong>
+      <button class="auth-nav-close" id="auth-nav-close">&#x2715;</button>
+    </header>
+    <ul class="auth-nav-links">
+      <li><a href="/">Início</a></li>
+      <li><a href="/personagens">Personagens</a></li>
+      <li><a href="/jutsus">Jutsus</a></li>
+      <li><a href="/aldeias">Aldeias</a></li>
+      <li><a href="/clas">Clãs</a></li>
+    </ul>
+  </nav>
+  <span class="auth-nav-overlay" id="auth-nav-overlay"></span>
+
+  <main class="auth-main">
+
+    <a href="/" class="auth-back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Voltar para o Wiki
+    </a>
+
+    <section class="auth-card">
+
+      <a href="/" class="auth-logo">
+        <img src="/assets/images/narutowikilogo.png" alt="Naruto Wiki" />
+        <strong>Naruto Wiki</strong>
+      </a>
+
+      <h1 class="auth-title">Bem-vindo de volta</h1>
+      <p class="auth-sub">Entre com sua conta para continuar</p>
+
+      <% if (typeof erro !== 'undefined' && erro) { %>
+        <p class="auth-msg auth-msg--erro"><%= erro %></p>
+      <% } %>
+      <% if (typeof sucesso !== 'undefined' && sucesso) { %>
+        <p class="auth-msg auth-msg--ok"><%= sucesso %></p>
+      <% } %>
+
+      <form class="auth-form" action="/login" method="POST">
+
+        <section class="auth-field">
+          <label for="email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            E-mail
+          </label>
+          <input type="email" id="email" name="email" placeholder="seu@email.com" required autocomplete="email" />
+        </section>
+
+        <section class="auth-field">
+          <label for="senha">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Senha
+          </label>
+          <input type="password" id="senha" name="senha" placeholder="Sua senha" required autocomplete="current-password" />
+        </section>
+
+        <button type="submit" class="auth-btn">Entrar</button>
+
+      </form>
+
+      <p class="auth-link">Não tem conta? <a href="/registrar">Criar conta grátis</a></p>
+
+    </section>
+
+  </main>
+
+  <script>
+    // aplica o modo escuro se estava ligado (mesma chave 'dark' que o footer usa)
+    if (localStorage.getItem('dark') === '1') document.body.classList.add('dark');
+
+    const hamburger = document.getElementById('auth-hamburger');
+    const panel     = document.getElementById('auth-nav-panel');
+    const overlay   = document.getElementById('auth-nav-overlay');
+    const close     = document.getElementById('auth-nav-close');
+
+    function open()  { panel.classList.add('active'); overlay.classList.add('active'); hamburger.classList.add('active'); }
+    function close_() { panel.classList.remove('active'); overlay.classList.remove('active'); hamburger.classList.remove('active'); }
+
+    hamburger.addEventListener('click', open);
+    close.addEventListener('click', close_);
+    overlay.addEventListener('click', close_);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close_(); });
+  </script>
+
+</body>
+</html>

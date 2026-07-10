@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= titulo %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/additions.css" />
+  <link rel="stylesheet" href="/css/dark-mode.css" />
+  <link rel="stylesheet" href="/css/manga-tema.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css" />
+  <%- typeof extraCss !== 'undefined' ? extraCss : '' %>
+</head>
+<body>
+<script>if(localStorage.getItem('dark')!=='0')document.body.classList.add('dark');</script>
+  <!-- PAINEL LATERAL -->
+  <span class="nav-overlay" id="nav-overlay"></span>
+  <nav class="nav-panel" id="nav-panel" aria-label="Menu principal">
+    <header class="nav-panel-header">
+      <strong>Naruto Wiki</strong>
+      <button class="nav-panel-close" id="nav-close" aria-label="Fechar menu">&#x2715;</button>
+    </header>
+    <section class="nav-panel-body">
+
+      <section class="nav-group">
+        <p class="nav-group-title">Explorar</p>
+        <ul>
+          <li><a href="/" class="<%= pagina === 'home' ? 'active' : '' %>">Início</a></li>
+          <li><a href="/personagens" class="<%= pagina === 'personagens' ? 'active' : '' %>">Personagens</a></li>
+          <li><a href="/jutsus" class="<%= pagina === 'jutsus' ? 'active' : '' %>">Jutsus</a></li>
+          <li><a href="/aldeias" class="<%= pagina === 'aldeias' ? 'active' : '' %>">Aldeias</a></li>
+          <li><a href="/clas" class="<%= pagina === 'clas' ? 'active' : '' %>">Clãs</a></li>
+        </ul>
+      </section>
+
+      <span class="nav-group-divider"></span>
+
+      <section class="nav-group">
+        <p class="nav-group-title">Mídia</p>
+        <ul>
+          <li><a href="#">Mangá</a></li>
+          <li><a href="#">Anime</a></li>
+          <li><a href="#">Filmes</a></li>
+          <li><a href="#">Trilha Sonora</a></li>
+        </ul>
+      </section>
+
+      <span class="nav-group-divider"></span>
+
+      <section class="nav-group">
+        <p class="nav-group-title">Série</p>
+        <ul>
+          <li><a href="#">Naruto Clássico</a></li>
+          <li><a href="#">Naruto Shippuden</a></li>
+          <li><a href="#">Boruto</a></li>
+        </ul>
+      </section>
+
+      <span class="nav-group-divider"></span>
+
+      <section class="nav-group">
+        <p class="nav-group-title">Comunidade</p>
+        <ul>
+          <li><a href="#">Fórum</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Como contribuir</a></li>
+          <li><a href="#">Regras</a></li>
+        </ul>
+      </section>
+
+      <span class="nav-group-divider"></span>
+
+      <section class="nav-group">
+        <p class="nav-group-title">Minha Conta</p>
+        <ul>
+          <% if (usuario) { %>
+            <li><a href="/perfil">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="margin-right:6px;vertical-align:middle"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9 9 0 1112 21a9 9 0 01-6.879-3.196z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <%= usuario.nome %>
+            </a></li>
+            <li><a href="/perfil">Meu Perfil</a></li>
+            <li><a href="/logout">Sair</a></li>
+          <% } else { %>
+            <li><a href="/login">Entrar</a></li>
+            <li><a href="/registrar">Criar conta</a></li>
+          <% } %>
+        </ul>
+      </section>
+
+    </section>
+    <footer class="nav-panel-footer">
+      <p>Naruto Wiki — Projeto de fãs.<br>Sem afiliação oficial com Kishimoto ou Shueisha.</p>
+    </footer>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <figure class="header-banner">
+      <img src="/assets/images/header-banner.png" alt="Banner Naruto" />
+    </figure>
+    <span class="header-overlay"></span>
+    <section class="header-inner">
+
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="/" class="header-brand" aria-label="Ir para a página inicial">
+        <figure class="header-logo">
+          <img src="/assets/images/narutowikilogo.png" alt="Logo Naruto Wiki" />
+        </figure>
+        <hgroup>
+          <h1>Naruto Wiki</h1>
+          <p class="header-tagline">A Grande Enciclopédia Ninja</p>
+        </hgroup>
+      </a>
+
+      <button class="dark-toggle" id="dark-toggle" title="Modo escuro">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+      </button>
+
+      <section class="header-auth">
+        <% if (usuario) { %>
+          <a href="/perfil" class="header-auth-btn" title="Meu Perfil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9 9 0 1112 21a9 9 0 01-6.879-3.196z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span><%= usuario.nome %></span>
+          </a>
+        <% } else { %>
+          <a href="/login" class="header-auth-btn" title="Entrar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+            </svg>
+            <span>Entrar</span>
+          </a>
+        <% } %>
+      </section>
+
+      <section class="header-meta">
+        <strong class="meta-count"><%= wikiStats.artigos %></strong>
+        <span class="meta-label">Páginas</span>
+      </section>
+
+    </section>
+  </header>
+
+  <!-- BARRA DE BUSCA -->
+  <section class="search-bar-wrapper">
+    <section class="search-bar-inner">
+      <label for="busca-principal" class="sr-only">Buscar no wiki</label>
+      <input type="text" id="busca-principal" class="search-input" placeholder="Buscar personagem, jutsu, aldeia..." autocomplete="off" />
+      <button class="search-btn" aria-label="Buscar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+      </button>
+      <ul class="search-results" id="search-results" aria-live="polite"></ul>
+    </section>
+  </section>

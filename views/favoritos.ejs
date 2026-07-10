@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<main class="site-main">
+
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+
+    <header class="page-header">
+      <h2>Meus Favoritos</h2>
+    </header>
+
+    <section class="char-grid" id="char-grid">
+      <% if (personagens.length === 0) { %>
+        <p class="char-vazio">Você ainda não favoritou nenhum personagem. Abra a página de um personagem e clique em <strong>Favoritar</strong>.</p>
+      <% } %>
+      <% personagens.forEach(p => { %>
+      <a href="/personagem/<%= p.slug %>" class="char-card" data-aldeia="<%= p.aldeia.join(' ') %>">
+        <figure class="char-card-img">
+          <img src="<%= p.thumb || '/assets/images/thumb-default.png' %>" alt="<%= p.nome %>" />
+        </figure>
+        <section class="char-card-info">
+          <strong><%= p.nome %></strong>
+          <span><%= p.aldeiaNome %></span>
+        </section>
+      </a>
+      <% }) %>
+    </section>
+
+  </article>
+
+  <aside class="sidebar-right" aria-label="Informações extras">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Total</h4>
+      <ul class="widget-list">
+        <li><span>Favoritos</span><strong><%= personagens.length %></strong></li>
+      </ul>
+    </section>
+  </aside>
+
+</main>
+
+<%- include('partials/footer') %>

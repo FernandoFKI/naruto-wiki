@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<main class="site-main">
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+    <header class="page-header">
+      <h2>Clãs</h2>
+    </header>
+
+    <section class="lista-grid">
+      <% clas.forEach(c => { %>
+      <article class="lista-card">
+        <figure class="lista-card-img">
+          <img src="<%= c.img %>" alt="<%= c.nome %>" />
+        </figure>
+        <section class="lista-card-info">
+          <h3><%= c.nome %></h3>
+          <p class="lista-card-sub"><strong>Aldeia:</strong> <%= c.aldeia %></p>
+          <p class="lista-card-sub"><strong>Kekkei Genkai:</strong> <%= c.kekkei %></p>
+          <p class="lista-card-desc"><%= c.desc %></p>
+          <p class="lista-card-membros"><strong>Membros notáveis:</strong> <%= c.membros.join(', ') %></p>
+        </section>
+      </article>
+      <% }) %>
+    </section>
+  </article>
+
+  <aside class="sidebar-right">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Total</h4>
+      <ul class="widget-list">
+        <li><span>Clãs</span><strong><%= clas.length %></strong></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<%- include('partials/footer') %>

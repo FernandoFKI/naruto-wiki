@@ -1,0 +1,363 @@
+<%- include('partials/header') %>
+
+<main class="site-main">
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+
+    <header class="page-header">
+      <h2>Painel de Administração</h2>
+      <a href="/admin/logout" class="btn-action btn-secondary">Sair do Admin</a>
+    </header>
+
+    <!-- STATS -->
+    <section class="admin-stats">
+      <section class="admin-stat-card">
+        <strong><%= wikiStats.usuarios %></strong>
+        <span>Usuários</span>
+      </section>
+      <section class="admin-stat-card">
+        <strong><%= totalArtigos %></strong>
+        <span>Artigos</span>
+      </section>
+      <section class="admin-stat-card">
+        <strong><%= totalComentarios %></strong>
+        <span>Comentários</span>
+      </section>
+      <section class="admin-stat-card">
+        <strong><%= totalAvaliacoes %></strong>
+        <span>Avaliações</span>
+      </section>
+    </section>
+
+    <!-- ABAS -->
+    <section class="admin-tabs">
+      <button class="admin-tab active" data-tab="usuarios">Usuários</button>
+      <button class="admin-tab" data-tab="comentarios">Comentários</button>
+      <button class="admin-tab" data-tab="artigos">Artigos</button>
+      <button class="admin-tab" data-tab="imagens">Imagens do Site</button>
+    </section>
+
+    <!-- USUÁRIOS -->
+    <section class="admin-panel" id="tab-usuarios">
+      <header class="admin-panel-header">
+        <h3>Gerenciar Usuários</h3>
+      </header>
+      <section class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>E-mail</th>
+              <th>Patente</th>
+              <th>Pontos</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% usuarios.forEach(u => { %>
+            <tr class="<%= u.banido ? 'admin-row--banido' : '' %>">
+              <td>
+                <section class="admin-user-info">
+                  <section class="admin-avatar"><%= u.nome.charAt(0).toUpperCase() %></section>
+                  <section>
+                    <strong><%= u.nome %></strong>
+                    <% if (u.verificado) { %><span class="admin-verificado">✓</span><% } %>
+                    <% if (u.admin) { %><span class="admin-badge admin-badge--admin">Admin</span><% } %>
+                  </section>
+                </section>
+              </td>
+              <td class="admin-email"><%= u.email %></td>
+              <td><span class="patente-badge patente-<%= u.patente.toLowerCase() %>"><%= u.patente %></span></td>
+              <td><%= u.pontos %></td>
+              <td>
+                <% if (u.banido) { %>
+                  <span class="admin-badge admin-badge--banido">Banido</span>
+                <% } else if (u.silenciado_ate && new Date(u.silenciado_ate) > new Date()) { %>
+                  <span class="admin-badge admin-badge--silenciado">Silenciado</span>
+                <% } else { %>
+                  <span class="admin-badge admin-badge--ativo">Ativo</span>
+                <% } %>
+              </td>
+              <td>
+                <section class="admin-acoes">
+                  <form action="/admin/verificar" method="POST" style="display:inline">
+                    <input type="hidden" name="id" value="<%= u.id %>" />
+                    <input type="hidden" name="verificado" value="<%= u.verificado ? '0' : '1' %>" />
+                    <button type="submit" class="admin-btn admin-btn--verificar"><%= u.verificado ? '✓ Verificado' : '+ Verificar' %></button>
+                  </form>
+                  <select class="admin-select" onchange="silenciarUsuario(<%= u.id %>, this.value)" <%= u.banido ? 'disabled' : '' %>>
+                    <option value="">Silenciar...</option>
+                    <option value="1">1 hora</option>
+                    <option value="10">10 horas</option>
+                    <option value="30">30 horas</option>
+                    <option value="168">1 semana</option>
+                  </select>
+                  <form action="/admin/banir" method="POST" style="display:inline">
+                    <input type="hidden" name="id" value="<%= u.id %>" />
+                    <input type="hidden" name="banido" value="<%= u.banido ? '0' : '1' %>" />
+                    <button type="submit" class="admin-btn <%= u.banido ? 'admin-btn--desbanir' : 'admin-btn--banir' %>"><%= u.banido ? 'Desbanir' : 'Banir' %></button>
+                  </form>
+                </section>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- COMENTÁRIOS -->
+    <section class="admin-panel" id="tab-comentarios" style="display:none;">
+      <header class="admin-panel-header">
+        <h3>Gerenciar Comentários</h3>
+      </header>
+      <section class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>Artigo</th>
+              <th>Comentário</th>
+              <th>Data</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% comentarios.forEach(c => { %>
+            <tr>
+              <td><strong><%= c.usuario_nome %></strong></td>
+              <td><a href="/personagem/<%= c.referencia %>" class="admin-link"><%= c.referencia %></a></td>
+              <td class="admin-comentario-texto"><%= c.conteudo %></td>
+              <td class="admin-data"><%= new Date(c.criado_em).toLocaleDateString('pt-BR') %></td>
+              <td>
+                <form action="/admin/deletar-comentario" method="POST" style="display:inline">
+                  <input type="hidden" name="id" value="<%= c.id %>" />
+                  <button type="submit" class="admin-btn admin-btn--banir" onclick="return confirm('Deletar este comentário?')">Deletar</button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- ARTIGOS -->
+    <section class="admin-panel" id="tab-artigos" style="display:none;">
+      <header class="admin-panel-header" style="display:flex;align-items:center;justify-content:space-between;">
+        <h3>Publicar Artigos</h3>
+        <button class="admin-btn admin-btn--verificar" onclick="toggleForm()">+ Novo Artigo</button>
+      </header>
+
+      <!-- FORM NOVO ARTIGO -->
+      <section class="admin-form-wrapper" id="form-artigo" style="display:none;">
+        <form action="/admin/artigos/criar" method="POST" enctype="multipart/form-data" class="admin-form">
+          <section class="admin-form-grid">
+            <section class="admin-form-field">
+              <label>Título</label>
+              <input type="text" name="titulo" placeholder="Título do artigo" required />
+            </section>
+            <section class="admin-form-field">
+              <label>Categoria</label>
+              <select name="categoria">
+                <option value="personagem">Personagem</option>
+                <option value="jutsu">Jutsu</option>
+                <option value="aldeia">Aldeia</option>
+                <option value="cla">Clã</option>
+                <option value="outro">Outro</option>
+              </select>
+            </section>
+          </section>
+          <section class="admin-form-field">
+            <label>Conteúdo</label>
+            <textarea name="conteudo" rows="10" placeholder="Escreva o conteúdo do artigo..." required></textarea>
+          </section>
+          <section class="admin-form-field">
+            <label>Imagem de capa</label>
+            <input type="file" name="imagem" accept="image/*" />
+          </section>
+          <section class="admin-form-actions">
+            <button type="submit" class="admin-btn admin-btn--verificar">Publicar Artigo</button>
+            <button type="button" class="admin-btn" onclick="toggleForm()">Cancelar</button>
+          </section>
+        </form>
+      </section>
+
+      <!-- LISTA DE ARTIGOS -->
+      <section class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Categoria</th>
+              <th>Data</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (artigosBD.length === 0) { %>
+            <tr><td colspan="4" style="text-align:center;padding:20px;color:var(--cor-texto-leve);">Nenhum artigo publicado ainda.</td></tr>
+            <% } else { %>
+            <% artigosBD.forEach(a => { %>
+            <tr>
+              <td><strong><%= a.titulo %></strong></td>
+              <td><span class="admin-badge admin-badge--admin"><%= a.categoria %></span></td>
+              <td class="admin-data"><%= new Date(a.criado_em).toLocaleDateString('pt-BR') %></td>
+              <td>
+                <section class="admin-acoes">
+                  <a href="/artigo/<%= a.slug %>" class="admin-btn" target="_blank">Ver</a>
+                  <form action="/admin/artigos/deletar" method="POST" style="display:inline">
+                    <input type="hidden" name="id" value="<%= a.id %>" />
+                    <button type="submit" class="admin-btn admin-btn--banir" onclick="return confirm('Deletar este artigo?')">Deletar</button>
+                  </form>
+                </section>
+              </td>
+            </tr>
+            <% }) %>
+            <% } %>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- IMAGENS DO SITE -->
+    <section class="admin-panel" id="tab-imagens" style="display:none;">
+      <header class="admin-panel-header">
+        <h3>Editar Imagens do Site</h3>
+      </header>
+      <section class="admin-imagens-grid">
+
+        <article class="admin-imagem-card">
+          <figure>
+            <img src="/assets/images/header-banner.png" alt="Banner" />
+          </figure>
+          <section class="admin-imagem-info">
+            <strong>Banner do Header</strong>
+            <form action="/admin/imagens/upload" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="nome" value="header-banner" />
+              <input type="file" name="imagem" accept="image/*" required />
+              <button type="submit" class="admin-btn admin-btn--verificar">Trocar</button>
+            </form>
+          </section>
+        </article>
+
+        <article class="admin-imagem-card">
+          <figure>
+            <img src="/assets/images/narutowikilogo.png" alt="Logo" />
+          </figure>
+          <section class="admin-imagem-info">
+            <strong>Logo do Wiki</strong>
+            <form action="/admin/imagens/upload" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="nome" value="narutowikilogo" />
+              <input type="file" name="imagem" accept="image/*" required />
+              <button type="submit" class="admin-btn admin-btn--verificar">Trocar</button>
+            </form>
+          </section>
+        </article>
+
+        <article class="admin-imagem-card">
+          <figure>
+            <img src="/assets/images/naruto-group.png" alt="Grupo" />
+          </figure>
+          <section class="admin-imagem-info">
+            <strong>Imagem da Home</strong>
+            <form action="/admin/imagens/upload" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="nome" value="naruto-group" />
+              <input type="file" name="imagem" accept="image/*" required />
+              <button type="submit" class="admin-btn admin-btn--verificar">Trocar</button>
+            </form>
+          </section>
+        </article>
+
+        <article class="admin-imagem-card">
+          <figure>
+            <img src="/assets/images/destaque.png" alt="Destaque" />
+          </figure>
+          <section class="admin-imagem-info">
+            <strong>Artigo em Destaque</strong>
+            <form action="/admin/imagens/upload" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="nome" value="destaque" />
+              <input type="file" name="imagem" accept="image/*" required />
+              <button type="submit" class="admin-btn admin-btn--verificar">Trocar</button>
+            </form>
+          </section>
+        </article>
+
+        <article class="admin-imagem-card">
+          <figure>
+            <img src="/assets/images/cat-personagens.png" alt="Cat Personagens" />
+          </figure>
+          <section class="admin-imagem-info">
+            <strong>Categoria Personagens</strong>
+            <form action="/admin/imagens/upload" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="nome" value="cat-personagens" />
+              <input type="file" name="imagem" accept="image/*" required />
+              <button type="submit" class="admin-btn admin-btn--verificar">Trocar</button>
+            </form>
+          </section>
+        </article>
+
+        <article class="admin-imagem-card">
+          <figure>
+            <img src="/assets/images/cat-jutsus.png" alt="Cat Jutsus" />
+          </figure>
+          <section class="admin-imagem-info">
+            <strong>Categoria Jutsus</strong>
+            <form action="/admin/imagens/upload" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="nome" value="cat-jutsus" />
+              <input type="file" name="imagem" accept="image/*" required />
+              <button type="submit" class="admin-btn admin-btn--verificar">Trocar</button>
+            </form>
+          </section>
+        </article>
+
+      </section>
+    </section>
+
+  </article>
+
+  <aside class="sidebar-right">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Admin</h4>
+      <ul class="widget-list">
+        <li><span>Usuários</span><strong><%= wikiStats.usuarios %></strong></li>
+        <li><span>Artigos</span><strong><%= totalArtigos %></strong></li>
+        <li><span>Comentários</span><strong><%= totalComentarios %></strong></li>
+        <li><span>Avaliações</span><strong><%= totalAvaliacoes %></strong></li>
+      </ul>
+    </section>
+  </aside>
+
+</main>
+
+<script>
+function silenciarUsuario(id, horas) {
+  if (!horas) return;
+  if (!confirm('Silenciar este usuário por ' + horas + ' hora(s)?')) return;
+  const form = document.createElement('form');
+  form.method = 'POST'; form.action = '/admin/silenciar';
+  const i1 = document.createElement('input'); i1.type='hidden'; i1.name='id'; i1.value=id;
+  const i2 = document.createElement('input'); i2.type='hidden'; i2.name='horas'; i2.value=horas;
+  form.appendChild(i1); form.appendChild(i2);
+  document.body.appendChild(form); form.submit();
+}
+
+function toggleForm() {
+  const f = document.getElementById('form-artigo');
+  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+}
+
+const tabs = document.querySelectorAll('.admin-tab');
+tabs.forEach(tab => {
+  tab.addEventListener('click', function() {
+    tabs.forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.admin-panel').forEach(p => p.style.display = 'none');
+    document.getElementById('tab-' + this.dataset.tab).style.display = 'block';
+  });
+});
+</script>
+
+<%- include('partials/footer') %>

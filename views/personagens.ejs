@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+<main class="site-main">
+
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+
+    <header class="page-header">
+      <h2>Personagens</h2>
+    </header>
+
+    <!-- filtros agora sao links: cada um recarrega a pagina ja filtrada pelo servidor -->
+    <section class="char-filters">
+      <a href="/personagens?aldeia=todos"     class="filter-btn <%= paginacao.filtro === 'todos' ? 'active' : '' %>">Todos</a>
+      <a href="/personagens?aldeia=konoha"    class="filter-btn <%= paginacao.filtro === 'konoha' ? 'active' : '' %>">Konoha</a>
+      <a href="/personagens?aldeia=akatsuki"  class="filter-btn <%= paginacao.filtro === 'akatsuki' ? 'active' : '' %>">Akatsuki</a>
+      <a href="/personagens?aldeia=suna"      class="filter-btn <%= paginacao.filtro === 'suna' ? 'active' : '' %>">Suna</a>
+      <a href="/personagens?aldeia=kiri"      class="filter-btn <%= paginacao.filtro === 'kiri' ? 'active' : '' %>">Kiri</a>
+      <a href="/personagens?aldeia=kumo"      class="filter-btn <%= paginacao.filtro === 'kumo' ? 'active' : '' %>">Kumo</a>
+      <a href="/personagens?aldeia=iwa"       class="filter-btn <%= paginacao.filtro === 'iwa' ? 'active' : '' %>">Iwa</a>
+      <a href="/personagens?aldeia=otsutsuki" class="filter-btn <%= paginacao.filtro === 'otsutsuki' ? 'active' : '' %>">Otsutsuki</a>
+    </section>
+
+    <section class="char-grid" id="char-grid">
+      <% if (personagens.length === 0) { %>
+        <p class="char-vazio">Nenhum personagem nessa categoria ainda.</p>
+      <% } %>
+      <% personagens.forEach(p => { %>
+      <a href="/personagem/<%= p.slug %>" class="char-card" data-aldeia="<%= p.aldeia.join(' ') %>">
+        <figure class="char-card-img">
+          <img src="<%= p.thumb || '/assets/images/thumb-default.png' %>" alt="<%= p.nome %>" />
+        </figure>
+        <section class="char-card-info">
+          <strong><%= p.nome %></strong>
+          <span><%= p.aldeiaNome %></span>
+        </section>
+      </a>
+      <% }) %>
+    </section>
+
+    <!-- botoes de pagina: levam o filtro atual junto, e so aparecem se tiver mais de uma pagina -->
+    <% if (paginacao.total > 1) { %>
+    <nav class="paginacao">
+      <% if (paginacao.atual > 1) { %>
+        <a href="/personagens?aldeia=<%= paginacao.filtro %>&pagina=<%= paginacao.atual - 1 %>" class="pag-btn">&lsaquo; Anterior</a>
+      <% } %>
+
+      <% for (let i = 1; i <= paginacao.total; i++) { %>
+        <a href="/personagens?aldeia=<%= paginacao.filtro %>&pagina=<%= i %>"
+           class="pag-btn <%= i === paginacao.atual ? 'ativo' : '' %>"><%= i %></a>
+      <% } %>
+
+      <% if (paginacao.atual < paginacao.total) { %>
+        <a href="/personagens?aldeia=<%= paginacao.filtro %>&pagina=<%= paginacao.atual + 1 %>" class="pag-btn">Pr&oacute;xima &rsaquo;</a>
+      <% } %>
+    </nav>
+    <% } %>
+
+  </article>
+
+  <aside class="sidebar-right" aria-label="Informações extras">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Sobre o Wiki</h4>
+      <ul class="widget-list">
+        <li><span>Artigos</span><strong>11 746</strong></li>
+        <li><span>Edições</span><strong>649 100</strong></li>
+        <li><span>Arquivos</span><strong>38 668</strong></li>
+        <li><span>Usuários</span><strong>2 341</strong></li>
+      </ul>
+    </section>
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Total</h4>
+      <ul class="widget-list">
+        <li><span>Personagens</span><strong><%= personagens.length %></strong></li>
+      </ul>
+    </section>
+  </aside>
+
+</main>
+
+<%- include('partials/footer', { extraJs: '<script src="/js/personagens.js"></script>' }) %>

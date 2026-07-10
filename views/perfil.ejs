@@ -1,0 +1,103 @@
+<%- include('partials/header') %>
+
+<main class="site-main">
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+    <header class="page-header">
+      <h2>Meu Perfil</h2>
+    </header>
+
+    <section class="perfil-wrapper">
+
+      <!-- CARD DO PERFIL -->
+      <section class="perfil-card">
+        <section class="perfil-avatar">
+          <% if (perfil.avatar) { %>
+            <img src="<%= perfil.avatar %>" alt="<%= perfil.nome %>" />
+          <% } else { %>
+            <span class="perfil-avatar-placeholder">
+              <%= perfil.nome.charAt(0).toUpperCase() %>
+            </span>
+          <% } %>
+        </section>
+
+        <section class="perfil-info">
+          <section class="perfil-nome-linha">
+            <h3><%= perfil.nome %></h3>
+            <% if (perfil.verificado) { %>
+              <span class="perfil-verificado" title="Verificado pelos desenvolvedores">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </span>
+            <% } %>
+          </section>
+
+          <section class="perfil-patente patente-<%= perfil.patente.toLowerCase() %>">
+            <%= perfil.patente %>
+          </section>
+
+          <p class="perfil-pontos"><strong><%= perfil.pontos %></strong> pontos</p>
+
+          <!-- atalho pra pagina de favoritos do usuario -->
+          <a href="/favoritos" class="perfil-favoritos-link">★ Meus Favoritos</a>
+
+          <% if (perfil.bio) { %>
+            <p class="perfil-bio"><%= perfil.bio %></p>
+          <% } else { %>
+            <p class="perfil-bio perfil-bio--vazio">Nenhuma bio adicionada ainda.</p>
+          <% } %>
+
+          <p class="perfil-data">
+            Membro desde <%= new Date(perfil.criado_em).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) %>
+          </p>
+        </section>
+      </section>
+
+      <!-- EDITAR PERFIL -->
+      <section class="perfil-editar">
+        <h4 class="perfil-editar-titulo">Editar Perfil</h4>
+        <form action="/perfil/editar" method="POST" class="perfil-form">
+
+          <section class="perfil-field">
+            <label for="nome">Nome de usuário</label>
+            <input type="text" id="nome" name="nome" value="<%= perfil.nome %>" required minlength="3" />
+          </section>
+
+          <section class="perfil-field">
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" rows="3" placeholder="Fale um pouco sobre você..."><%= perfil.bio || '' %></textarea>
+          </section>
+
+          <section class="perfil-field">
+            <label>E-mail</label>
+            <input type="email" value="<%= perfil.email %>" disabled />
+            <small>O e-mail não pode ser alterado.</small>
+          </section>
+
+          <button type="submit" class="perfil-btn">Salvar alterações</button>
+        </form>
+      </section>
+
+    </section>
+  </article>
+
+  <aside class="sidebar-right">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Patentes Ninja</h4>
+      <ul class="widget-list patentes-lista">
+        <li><span class="patente-badge patente-estudante">Estudante</span><strong>0 pts</strong></li>
+        <li><span class="patente-badge patente-genin">Genin</span><strong>50 pts</strong></li>
+        <li><span class="patente-badge patente-chunin">Chunin</span><strong>200 pts</strong></li>
+        <li><span class="patente-badge patente-jounin">Jounin</span><strong>500 pts</strong></li>
+        <li><span class="patente-badge patente-anbu">ANBU</span><strong>1000 pts</strong></li>
+        <li><span class="patente-badge patente-sannin">Sannin</span><strong>2500 pts</strong></li>
+        <li><span class="patente-badge patente-kage">Kage</span><strong>5000 pts</strong></li>
+      </ul>
+    </section>
+  </aside>
+
+</main>
+
+<%- include('partials/footer') %>

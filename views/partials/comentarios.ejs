@@ -1,0 +1,170 @@
+<%
+  // transforma uma data em texto tipo "há 2 dias", "há 3 horas", etc
+  function tempoRelativo(data) {
+    const seg = Math.floor((Date.now() - new Date(data).getTime()) / 1000);
+    if (seg < 60)      return 'agora mesmo';
+    const min = Math.floor(seg / 60);
+    if (min < 60)      return `há ${min} ${min === 1 ? 'minuto' : 'minutos'}`;
+    const h = Math.floor(min / 60);
+    if (h < 24)        return `há ${h} ${h === 1 ? 'hora' : 'horas'}`;
+    const d = Math.floor(h / 24);
+    if (d < 30)        return `há ${d} ${d === 1 ? 'dia' : 'dias'}`;
+    const mes = Math.floor(d / 30);
+    if (mes < 12)      return `há ${mes} ${mes === 1 ? 'mês' : 'meses'}`;
+    const anos = Math.floor(mes / 12);
+    return `há ${anos} ${anos === 1 ? 'ano' : 'anos'}`;
+  }
+%>
+
+<section class="comentarios-section" id="comentarios">
+
+  <% if (typeof flash !== 'undefined' && flash) { %>
+    <p class="comentario-flash">✓ <%= flash %></p>
+  <% } %>
+
+  <header class="comentarios-header">
+    <span class="comentarios-titulo">Comentários <span class="comentarios-count">(<%= totalComentarios %>)</span></span>
+  </header>
+
+  <% if (usuario) { %>
+  <section class="comentario-novo">
+    <section class="comentario-avatar-letra" style="background: var(--cor-principal); color: #fff;">
+      <%= usuario.nome.charAt(0).toUpperCase() %>
+    </section>
+    <form action="/comentarios" method="POST" class="comentario-novo-form">
+      <input type="hidden" name="tipo" value="<%= tipo %>" />
+      <input type="hidden" name="referencia" value="<%= referencia %>" />
+      <section class="comentario-input-wrapper">
+        <input type="text" name="conteudo" placeholder="Deixe seu comentário..." required minlength="3" maxlength="500" />
+        <button type="submit">Comentar</button>
+      </section>
+    </form>
+  </section>
+  <% } else { %>
+  <section class="comentario-login-aviso">
+    <a href="/login">Entre</a> ou <a href="/registrar">crie uma conta</a> para comentar.
+  </section>
+  <% } %>
+
+  <section class="comentarios-lista">
+    <% if (comentarios.length === 0) { %>
+      <p class="comentarios-vazio">Nenhum comentário ainda. Seja o primeiro!</p>
+    <% } else { %>
+      <% comentarios.forEach(c => { %>
+      <article class="comentario-item">
+        <section class="comentario-avatar-letra">
+          <%= c.usuario_nome.charAt(0).toUpperCase() %>
+        </section>
+        <section class="comentario-body">
+          <header class="comentario-meta">
+            <strong><%= c.usuario_nome %></strong>
+            <span class="patente-badge patente-<%= c.patente.toLowerCase() %>"><%= c.patente %></span>
+            <% if (c.verificado) { %><span class="comentario-check" title="Verificado">✓</span><% } %>
+            <time><%= tempoRelativo(c.criado_em) %></time>
+          </header>
+          <p><%= c.conteudo %></p>
+
+          <!-- acoes: curtir + responder -->
+          <section class="comentario-acoes">
+            <% if (usuario) { %>
+              <form action="/comentarios/curtir" method="POST" class="curtir-form">
+                <input type="hidden" name="comentario_id" value="<%= c.id %>" />
+                <button type="submit" class="curtir-btn <%= c.eu_curti ? 'curtido' : '' %>">
+                  ▲ <span><%= c.total_curtidas %></span>
+                </button>
+              </form>
+              <button type="button" class="responder-btn" data-alvo="resp-<%= c.id %>">Responder</button>
+            <% } else { %>
+              <span class="curtir-btn curtir-btn--off">▲ <span><%= c.total_curtidas %></span></span>
+            <% } %>
+          </section>
+
+          <!-- formulario de resposta (escondido ate clicar em Responder) -->
+          <% if (usuario) { %>
+          <form action="/comentarios" method="POST" class="resposta-form" id="resp-<%= c.id %>" style="display:none;">
+            <input type="hidden" name="tipo" value="<%= tipo %>" />
+            <input type="hidden" name="referencia" value="<%= referencia %>" />
+            <input type="hidden" name="parent_id" value="<%= c.id %>" />
+            <section class="comentario-input-wrapper">
+              <input type="text" name="conteudo" placeholder="Responder a <%= c.usuario_nome %>..." required minlength="3" maxlength="500" />
+              <button type="submit">Responder</button>
+            </section>
+          </form>
+          <% } %>
+
+          <!-- respostas aninhadas -->
+          <% if (c.respostas && c.respostas.length > 0) { %>
+          <section class="respostas-lista">
+            <% c.respostas.forEach(r => { %>
+            <article class="comentario-item comentario-resposta">
+              <section class="comentario-avatar-letra">
+                <%= r.usuario_nome.charAt(0).toUpperCase() %>
+              </section>
+              <section class="comentario-body">
+                <header class="comentario-meta">
+                  <strong><%= r.usuario_nome %></strong>
+                  <span class="patente-badge patente-<%= r.patente.toLowerCase() %>"><%= r.patente %></span>
+                  <% if (r.verificado) { %><span class="comentario-check" title="Verificado">✓</span><% } %>
+                  <time><%= tempoRelativo(r.criado_em) %></time>
+                </header>
+                <p><%= r.conteudo %></p>
+                <section class="comentario-acoes">
+                  <% if (usuario) { %>
+                    <form action="/comentarios/curtir" method="POST" class="curtir-form">
+                      <input type="hidden" name="comentario_id" value="<%= r.id %>" />
+                      <button type="submit" class="curtir-btn <%= r.eu_curti ? 'curtido' : '' %>">
+                        ▲ <span><%= r.total_curtidas %></span>
+                      </button>
+                    </form>
+                  <% } else { %>
+                    <span class="curtir-btn curtir-btn--off">▲ <span><%= r.total_curtidas %></span></span>
+                  <% } %>
+                </section>
+              </section>
+            </article>
+            <% }) %>
+          </section>
+          <% } %>
+
+        </section>
+      </article>
+      <% }) %>
+    <% } %>
+  </section>
+
+</section>
+
+<script>
+  // CURTIR sem recarregar a pagina (AJAX): atualiza o numero e a cor na hora
+  document.querySelectorAll('.curtir-form').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.curtir-btn');
+      const id  = form.querySelector('input[name="comentario_id"]').value;
+      try {
+        const resp = await fetch('/comentarios/curtir', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'comentario_id=' + encodeURIComponent(id)
+        });
+        if (resp.status === 401) { window.location.href = '/login'; return; }
+        const dados = await resp.json();
+        if (dados.ok) {
+          btn.querySelector('span').textContent = dados.total;
+          btn.classList.toggle('curtido', dados.curtido);
+        }
+      } catch (err) { console.error(err); }
+    });
+  });
+
+  // mostra/esconde o campo de resposta ao clicar em "Responder"
+  document.querySelectorAll('.responder-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const form = document.getElementById(btn.dataset.alvo);
+      if (!form) return;
+      const aberto = form.style.display === 'block';
+      form.style.display = aberto ? 'none' : 'block';
+      if (!aberto) form.querySelector('input[name="conteudo"]').focus();
+    });
+  });
+</script>

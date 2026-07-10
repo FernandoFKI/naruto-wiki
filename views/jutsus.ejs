@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<main class="site-main">
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+    <header class="page-header">
+      <h2>Jutsus</h2>
+    </header>
+
+    <section class="lista-grid">
+      <% jutsus.forEach(j => { %>
+      <article class="lista-card">
+        <figure class="lista-card-img">
+          <img src="<%= j.img %>" alt="<%= j.nome %>" />
+        </figure>
+        <section class="lista-card-info">
+          <h3><%= j.nome %></h3>
+          <p class="lista-card-sub"><strong>Tipo:</strong> <%= j.tipo %> &nbsp;|&nbsp; <strong>Elemento:</strong> <%= j.elemento %> &nbsp;|&nbsp; <strong>Rank:</strong> <%= j.rank %></p>
+          <p class="lista-card-sub"><strong>Criador:</strong> <%= j.criador %></p>
+          <p class="lista-card-desc"><%= j.desc %></p>
+          <p class="lista-card-membros"><strong>Usuários:</strong> <%= j.usuarios.join(', ') %></p>
+        </section>
+      </article>
+      <% }) %>
+    </section>
+  </article>
+
+  <aside class="sidebar-right">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Total</h4>
+      <ul class="widget-list">
+        <li><span>Jutsus</span><strong><%= jutsus.length %></strong></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<%- include('partials/footer') %>

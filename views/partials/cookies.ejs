@@ -1,0 +1,36 @@
+<section class="cookies-banner" id="cookies-banner">
+  <section class="cookies-inner">
+    <section class="cookies-texto">
+      <strong>🍪 Usamos cookies</strong>
+      <p>Este site usa cookies para melhorar sua experiência. Ao continuar navegando, você concorda com nossa política de privacidade.</p>
+    </section>
+    <section class="cookies-acoes">
+      <button class="cookies-btn cookies-btn--recusar" id="cookies-recusar">Recusar</button>
+      <button class="cookies-btn cookies-btn--aceitar" id="cookies-aceitar">Aceitar</button>
+    </section>
+  </section>
+</section>
+
+<script>
+  (function() {
+    const banner = document.getElementById('cookies-banner');
+    const aceitar = document.getElementById('cookies-aceitar');
+    const recusar = document.getElementById('cookies-recusar');
+
+    if (localStorage.getItem('cookies-naruto-wiki')) {
+      banner.style.display = 'none';
+    }
+
+    aceitar.addEventListener('click', function() {
+      localStorage.setItem('cookies-naruto-wiki', 'aceito');
+      banner.classList.add('cookies-hide');
+      setTimeout(() => banner.style.display = 'none', 400);
+    });
+
+    recusar.addEventListener('click', function() {
+      localStorage.setItem('cookies-naruto-wiki', 'recusado');
+      banner.classList.add('cookies-hide');
+      setTimeout(() => banner.style.display = 'none', 400);
+    });
+  })();
+</script>

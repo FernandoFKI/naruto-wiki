@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<main class="site-main">
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+    <header class="page-header">
+      <h2>Aldeias</h2>
+    </header>
+
+    <section class="lista-grid">
+      <% aldeias.forEach(a => { %>
+      <article class="lista-card">
+        <figure class="lista-card-img">
+          <img src="<%= a.img %>" alt="<%= a.nome %>" />
+        </figure>
+        <section class="lista-card-info">
+          <h3><%= a.nome %></h3>
+          <p class="lista-card-sub"><strong>Apelido:</strong> <%= a.apelido %></p>
+          <p class="lista-card-sub"><strong>País:</strong> <%= a.pais %> &nbsp;|&nbsp; <strong>Líder:</strong> <%= a.liderAtual %></p>
+          <p class="lista-card-desc"><%= a.desc %></p>
+        </section>
+      </article>
+      <% }) %>
+    </section>
+  </article>
+
+  <aside class="sidebar-right">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Total</h4>
+      <ul class="widget-list">
+        <li><span>Aldeias</span><strong><%= aldeias.length %></strong></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<%- include('partials/footer') %>

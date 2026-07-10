@@ -1,0 +1,283 @@
+/* ============================================================
+   home.css — home estilo capa de manga, com carrossel
+   so carrega na home (vem pelo extraCss do home.ejs)
+
+   as cores ficam todas em variaveis aqui em cima: na parte 2
+   (tema preto e branco) a gente so troca esses valores, sem
+   mexer no resto do arquivo.
+   ============================================================ */
+.home-palco {
+  /* TINTA (tema claro) = manga preto e branco. esse eh o padrao;
+     so papel creme, tinta preta e screentone, nada de laranja */
+  --paper:  #e7dfcd;            /* "papel" do manga */
+  --panel:  #f7f2e7;            /* fundo dos paineis (papel mais claro) */
+  --ink:    #16130c;            /* tinta (texto) */
+  --muted:  #5b564a;            /* texto secundario */
+  --accent: #16130c;            /* destaque = a propria tinta preta */
+  --accent2:#16130c;            /* sem azul no P&B */
+  --line:   #16130c;            /* borda dos quadros */
+  --rays:   rgba(22,19,12,.5);  /* linhas de concentracao em tinta */
+  --sfxf:   #f7f2e7;            /* onomatopeia "vazada" (so contorno) */
+  --sfxs:   #16130c;
+  --shadow: #16130c;
+  --tag:    #a99f88;
+
+  /* IMPORTANTE: sem fundo proprio. os paineis flutuam direto sobre
+     a pagina, em vez de um caixao preto cobrindo tudo */
+  background: transparent;
+  padding: 0;
+}
+
+/* CHAKRA (tema escuro) = a versao laranja dramatica.
+   so troca as variaveis quando o body ganha a classe .dark */
+body.dark .home-palco {
+  --paper:  #0d0c0b;
+  --panel:  #15130f;
+  --ink:    #f4efe4;
+  --muted:  #9a948c;
+  --accent: #e8520a;            /* laranja Naruto */
+  --accent2:#2db4ff;            /* azul rasengan, SO em detalhinho */
+  --line:   #000;
+  --rays:   rgba(232,82,10,.6);
+  --sfxf:   #e8520a;
+  --sfxs:   #000;
+  --shadow: #000;
+  --tag:    #555;
+}
+
+/* painel base estilo quadrinho */
+.painel {
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 5px 5px 0 var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===================== CARROSSEL ===================== */
+.carrossel {
+  position: relative;
+  border: 3px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 7px 7px 0 var(--shadow);
+  overflow: hidden;
+  background: var(--panel);
+}
+.car-track {
+  display: flex;
+  transition: transform .55s cubic-bezier(.18,.85,.22,1);
+}
+.car-slide {
+  min-width: 100%;
+  min-height: 340px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* linhas de concentracao (shuchusen): comecam escondidas e
+   "estouram" toda vez que o slide vira ativo (.live) */
+.slide-speed {
+  position: absolute; inset: -25%;
+  background: repeating-conic-gradient(from 0deg at 60% 58%,
+              var(--rays) 0deg .8deg, transparent .8deg 4.2deg);
+  -webkit-mask: radial-gradient(circle at 60% 58%, transparent 22%, #000 58%);
+          mask: radial-gradient(circle at 60% 58%, transparent 22%, #000 58%);
+  opacity: 0; transform: scale(1.3);
+}
+.car-slide.live .slide-speed { animation: slide-burst .7s cubic-bezier(.15,.85,.25,1) forwards; }
+@keyframes slide-burst { to { opacity:.9; transform:scale(1); } }
+
+/* screentone */
+.slide-tone {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(var(--line) 1.3px, transparent 1.4px);
+  background-size: 7px 7px;
+  opacity: .38; pointer-events: none;
+}
+
+/* onomatopeia gigante — tambem re-bate a cada troca de slide */
+.slide-sfx {
+  position: absolute; z-index: 3;
+  font-weight: 800; line-height: .78; letter-spacing: -5px;
+  color: var(--sfxf); -webkit-text-stroke: 2.5px var(--sfxs);
+  opacity: 0; transform: scale(1.6) rotate(var(--rot,-12deg));
+}
+.car-slide.live .slide-sfx { animation: slide-slam .5s cubic-bezier(.2,.9,.2,1) .22s forwards; }
+@keyframes slide-slam { to { opacity:1; transform:scale(1) rotate(var(--rot,-12deg)); } }
+
+/* carimbo torto */
+.slide-stamp {
+  position: absolute; top: 14px; left: 14px; z-index: 7;
+  border: 2px solid var(--accent); color: var(--accent);
+  font-size: 11px; font-weight: 800; letter-spacing: 2px;
+  padding: 4px 9px; border-radius: 3px;
+  transform: rotate(-7deg); background: rgba(0,0,0,.1);
+}
+
+/* texto vertical */
+.slide-tate {
+  position: absolute; top: 16px; right: 18px; z-index: 7;
+  writing-mode: vertical-rl;
+  font-weight: 800; letter-spacing: 4px; font-size: 16px;
+  color: var(--ink); opacity: .85;
+}
+
+/* foto do personagem (slide 1) sangrando por baixo, levemente torta */
+.slide-foto {
+  position: absolute; left: 52%; bottom: 0;
+  transform: translateX(-46%) rotate(-3deg);
+  z-index: 4; margin: 0; width: 300px; height: 300px;
+}
+.slide-foto img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  -webkit-mask: linear-gradient(#000 72%, transparent);
+          mask: linear-gradient(#000 72%, transparent);
+}
+
+/* silhueta de icone (slides sem foto, tipo o jutsu) */
+.slide-icone {
+  position: absolute; left: 52%; bottom: 0;
+  transform: translateX(-46%) rotate(-3deg); z-index: 4;
+}
+.slide-icone i {
+  font-size: 230px; color: var(--accent);
+  -webkit-text-stroke: 3px var(--line); display: block; line-height: 1;
+}
+
+/* bloco de info no rodape */
+.slide-info {
+  position: absolute; left: 0; bottom: 0; z-index: 8; width: 100%;
+  padding: 24px;
+  background: linear-gradient(0deg, var(--paper) 14%, transparent);
+}
+.slide-info--noticia { position: relative; background: none; padding: 34px; }
+
+.slide-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--accent2);                 /* AQUI o azul rasengan, so na faisquinha */
+  font-weight: 800; font-size: 11px; letter-spacing: 3px;
+  margin-bottom: 10px; text-transform: uppercase;
+}
+
+/* o nome num banner inclinado, estilo capa */
+.slide-banner {
+  display: inline-block; position: relative;
+  background: var(--accent);
+  transform: skewX(-9deg);
+  box-shadow: 5px 5px 0 var(--line);
+  padding: 6px 20px 8px; margin-bottom: 14px;
+  max-width: 70%;
+}
+.slide-nome {
+  display: block; transform: skewX(9deg); margin: 0;
+  font-family: var(--fonte-titulo, sans-serif);
+  font-weight: 800; font-size: 44px; line-height: .92; letter-spacing: -1px;
+  color: var(--paper);
+}
+.slide-nome--sm { font-size: 32px; }
+
+.slide-texto { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 58%; margin: 0 0 16px; }
+
+.slide-acoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.slide-tag {
+  border: 1.5px solid var(--tag); color: var(--ink);
+  font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 3px;
+}
+.slide-badge {
+  display: inline-block; background: var(--accent); color: var(--paper);
+  font-size: 11px; font-weight: 800; letter-spacing: 2px;
+  padding: 5px 11px; border-radius: 3px; margin-bottom: 12px;
+}
+
+/* botao de acao (laranja de novo, com sombra que salta) */
+.slide-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--accent); color: var(--paper); text-decoration: none;
+  border-radius: 3px; padding: 10px 16px;
+  font-weight: 800; font-size: 13px; letter-spacing: .5px; text-transform: uppercase;
+  transition: transform .14s, box-shadow .18s;
+}
+.slide-cta:hover { transform: translate(-2px,-2px); box-shadow: 3px 3px 0 var(--line); }
+
+/* balao de fala (slide de noticia) */
+.slide-balao {
+  position: absolute; top: 24px; right: 28px; z-index: 7;
+  background: var(--paper); border: 2.5px solid var(--line); border-radius: 14px;
+  padding: 10px 14px; color: var(--ink); font-weight: 700; font-size: 13px;
+  max-width: 170px; box-shadow: 3px 3px 0 var(--shadow);
+}
+.slide-balao:after {
+  content: ""; position: absolute; bottom: -12px; left: 26px;
+  border: 7px solid transparent; border-top-color: var(--line);
+}
+
+/* setas e bolinhas */
+.car-seta {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 9;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 2.5px solid var(--line); background: var(--paper); color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 18px; box-shadow: 2px 2px 0 var(--shadow);
+  transition: background .15s, color .15s;
+}
+.car-seta:hover { background: var(--accent); color: var(--paper); }
+.car-seta.prev { left: 12px; } .car-seta.next { right: 12px; }
+.car-dots { display: flex; gap: 8px; justify-content: center; margin: 13px 0; }
+.car-dot {
+  width: 26px; height: 7px; border-radius: 4px;
+  background: var(--tag); border: 1.5px solid var(--line);
+  cursor: pointer; transition: background .2s, width .2s;
+}
+.car-dot.on { background: var(--accent); width: 38px; }
+
+/* ===================== STATS + BUSCA ===================== */
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 14px; margin: 14px 0; }
+.painel-stat { padding: 16px; }
+.stat-num {
+  position: relative; z-index: 2;
+  font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -2px;
+  color: var(--accent); -webkit-text-stroke: 1.5px var(--line);
+}
+.stat-num--sm { font-size: 32px; }
+.stat-label { position: relative; z-index: 2; color: var(--ink); font-weight: 800; font-size: 11px; letter-spacing: 2px; margin-top: 5px; opacity: .8; }
+
+.painel-busca {
+  padding: 16px; background: var(--accent);
+  border: 3px solid var(--line); border-radius: 3px; box-shadow: 5px 5px 0 var(--shadow);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.busca-chamada { color: var(--paper); font-weight: 800; font-size: 15px; line-height: 1.15; margin-bottom: 10px; }
+.busca-fake { display: flex; align-items: center; gap: 8px; background: var(--paper); border-radius: 3px; padding: 9px 12px; text-decoration: none; }
+.busca-fake i { color: var(--accent); font-size: 16px; }
+.busca-fake span { color: var(--muted); font-size: 13px; }
+
+/* ===================== TILES ===================== */
+.hero-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 12px; }
+.hero-tile {
+  position: relative; overflow: hidden; text-decoration: none;
+  background: var(--panel); border: 3px solid var(--line); border-radius: 3px; box-shadow: 3px 3px 0 var(--shadow);
+  padding: 14px; display: flex; align-items: center; gap: 11px;
+  transition: transform .16s, box-shadow .16s;
+}
+.hero-tile:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--accent); }
+.hero-tile i { font-size: 23px; color: var(--accent); position: relative; z-index: 2; }
+.hero-tile > div { position: relative; z-index: 2; }
+.hero-tile strong { display: block; color: var(--ink); font-weight: 800; font-size: 14px; letter-spacing: .5px; }
+.hero-tile span { color: var(--muted); font-size: 12px; }
+
+/* entrada dos blocos de baixo */
+.hero-stats { animation: hero-rise .5s ease both; }
+.hero-tiles { animation: hero-rise .5s ease .12s both; }
+@keyframes hero-rise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+/* ===================== celular ===================== */
+@media (max-width: 760px) {
+  .hero-stats { grid-template-columns: 1fr; }
+  .slide-nome { font-size: 32px; } .slide-banner { max-width: 88%; }
+  .slide-texto { max-width: 100%; }
+  .slide-foto, .slide-icone { opacity: .5; }
+  .slide-sfx { font-size: 80px !important; }
+  .slide-tate { display: none; }
+}

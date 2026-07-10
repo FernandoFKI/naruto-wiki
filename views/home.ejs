@@ -1,0 +1,188 @@
+<%- include('partials/header', { extraCss: '<link rel="stylesheet" href="/css/home.css" />' }) %>
+
+<main class="site-main">
+
+  <%- include('partials/sidebar') %>
+
+  <article class="content-main">
+
+    <section class="home-palco">
+
+      <!-- ===================== CARROSSEL ===================== -->
+      <section class="carrossel">
+        <div class="car-seta prev" id="car-prev" aria-label="Slide anterior"><i class="ti ti-chevron-left" aria-hidden="true"></i></div>
+        <div class="car-seta next" id="car-next" aria-label="Próximo slide"><i class="ti ti-chevron-right" aria-hidden="true"></i></div>
+
+        <div class="car-track" id="car-track">
+
+          <!-- SLIDE 1: personagem em destaque (dados reais) -->
+          <div class="car-slide">
+            <span class="slide-speed" aria-hidden="true"></span>
+            <span class="slide-tone" aria-hidden="true"></span>
+            <span class="slide-sfx" style="bottom:34px;right:28px;font-size:118px;--rot:-12deg;" aria-hidden="true">ドン</span>
+            <span class="slide-stamp">FILE Nº 001 · 木ノ葉</span>
+            <span class="slide-tate" aria-hidden="true">七代目火影 — うずまきナルト</span>
+            <figure class="slide-foto">
+              <img src="<%= destaque.thumb || '/assets/images/thumb-default.png' %>" alt="<%= destaque.nome %>" />
+            </figure>
+            <div class="slide-info">
+              <span class="slide-kicker"><i class="ti ti-star-filled" aria-hidden="true"></i> Destaque da semana</span>
+              <div class="slide-banner"><span class="slide-nome"><%= destaque.nome %></span></div>
+              <div class="slide-acoes">
+                <a href="/personagem/<%= destaque.slug %>" class="slide-cta">Abrir ficha <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                <span class="slide-tag"><%= destaque.rank %></span>
+                <span class="slide-tag"><%= destaque.cla %></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 2: noticia (fixa por enquanto; depois vem do banco) -->
+          <div class="car-slide">
+            <span class="slide-tone" aria-hidden="true"></span>
+            <span class="slide-sfx" style="bottom:-16px;left:14px;font-size:160px;opacity:.12;--rot:0deg;" aria-hidden="true">新</span>
+            <span class="slide-balao">Agora dá pra salvar seus favoritos!</span>
+            <div class="slide-info slide-info--noticia">
+              <span class="slide-badge">★ NOVIDADE</span>
+              <div class="slide-banner"><span class="slide-nome slide-nome--sm">FAVORITOS NO AR</span></div>
+              <p class="slide-texto">Salve personagens, jutsus e aldeias direto no seu perfil e ache tudo num lugar só.</p>
+              <div class="slide-acoes">
+                <a href="/favoritos" class="slide-cta">Ver novidades <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                <span class="slide-tag">há 2 dias</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 3: jutsu da semana (fixo por enquanto) -->
+          <div class="car-slide">
+            <span class="slide-speed" aria-hidden="true"></span>
+            <span class="slide-tone" aria-hidden="true"></span>
+            <span class="slide-sfx" style="top:28px;right:36px;font-size:88px;--rot:8deg;" aria-hidden="true">ゴゴゴ</span>
+            <span class="slide-stamp">技 · RANK A</span>
+            <span class="slide-icone" aria-hidden="true"><i class="ti ti-flame"></i></span>
+            <div class="slide-info">
+              <span class="slide-kicker"><i class="ti ti-bolt" aria-hidden="true"></i> Jutsu da semana</span>
+              <div class="slide-banner"><span class="slide-nome">RASENGAN</span></div>
+              <div class="slide-acoes">
+                <a href="/jutsus" class="slide-cta">Ver técnica <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                <span class="slide-tag">NINJUTSU</span>
+                <span class="slide-tag">MINATO</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="car-dots" id="car-dots">
+        <span class="car-dot on" data-i="0"></span>
+        <span class="car-dot" data-i="1"></span>
+        <span class="car-dot" data-i="2"></span>
+      </div>
+
+      <!-- ===================== STATS + BUSCA ===================== -->
+      <section class="hero-stats">
+        <div class="painel painel-stat">
+          <span class="slide-tone" style="opacity:.2;" aria-hidden="true"></span>
+          <div class="stat-num"><%= contagem.personagens %></div>
+          <div class="stat-label">Personagens</div>
+        </div>
+        <div class="painel painel-stat">
+          <span class="slide-tone" style="opacity:.2;" aria-hidden="true"></span>
+          <div class="stat-num stat-num--sm"><%= contagem.jutsus %>·<%= contagem.clas %>·<%= contagem.aldeias %></div>
+          <div class="stat-label">Jutsus · Clãs · Aldeias</div>
+        </div>
+        <div class="painel-busca">
+          <div class="busca-chamada">Procurando<br>um shinobi?</div>
+          <a href="/personagens" class="busca-fake">
+            <i class="ti ti-search" aria-hidden="true"></i>
+            <span>Buscar por nome...</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===================== TILES ===================== -->
+      <section class="hero-tiles">
+        <a href="/personagens" class="hero-tile">
+          <span class="slide-tone" style="opacity:.15;" aria-hidden="true"></span>
+          <i class="ti ti-users" aria-hidden="true"></i>
+          <div><strong>Personagens</strong><span>As fichas completas</span></div>
+        </a>
+        <a href="/jutsus" class="hero-tile">
+          <span class="slide-tone" style="opacity:.15;" aria-hidden="true"></span>
+          <i class="ti ti-flame" aria-hidden="true"></i>
+          <div><strong>Jutsus</strong><span>Técnicas lendárias</span></div>
+        </a>
+        <a href="/clas" class="hero-tile">
+          <span class="slide-tone" style="opacity:.15;" aria-hidden="true"></span>
+          <i class="ti ti-shield" aria-hidden="true"></i>
+          <div><strong>Clãs</strong><span>Linhagens e kekkei</span></div>
+        </a>
+        <a href="/aldeias" class="hero-tile">
+          <span class="slide-tone" style="opacity:.15;" aria-hidden="true"></span>
+          <i class="ti ti-building-castle" aria-hidden="true"></i>
+          <div><strong>Aldeias</strong><span>As 5 grandes nações</span></div>
+        </a>
+      </section>
+
+    </section>
+
+  </article>
+
+  <aside class="sidebar-right" aria-label="Informações extras">
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Sobre o Wiki</h4>
+      <ul class="widget-list">
+        <li><span>Artigos</span><strong><%= wikiStats.artigos %></strong></li>
+        <li><span>Edições</span><strong>649 100</strong></li>
+        <li><span>Arquivos</span><strong>38 668</strong></li>
+        <li><span>Usuários</span><strong><%= wikiStats.usuarios %></strong></li>
+      </ul>
+    </section>
+    <section class="sidebar-widget">
+      <h4 class="widget-title">Personagens em Destaque</h4>
+      <ul class="widget-chars">
+        <% destaques.forEach(p => { %>
+        <li>
+          <figure><img src="<%= p.thumb %>" alt="<%= p.nome %>" /></figure>
+          <a href="/personagem/<%= p.slug %>"><%= p.nome %></a>
+        </li>
+        <% }) %>
+      </ul>
+    </section>
+  </aside>
+
+</main>
+
+<script>
+  // ===== carrossel da home =====
+  (function () {
+    const track  = document.getElementById('car-track');
+    if (!track) return;
+    const slides = Array.prototype.slice.call(track.children);
+    const dots   = Array.prototype.slice.call(document.querySelectorAll('#car-dots .car-dot'));
+    let i = 0, n = slides.length, timer;
+
+    // re-dispara as animacoes (linhas + onomatopeia) do slide ativo
+    function fire(k) {
+      const s = slides[k];
+      s.classList.remove('live');
+      void s.offsetWidth;        // forca o navegador a reiniciar a animacao
+      s.classList.add('live');
+    }
+    function go(k) {
+      i = (k + n) % n;
+      track.style.transform = 'translateX(' + (-i * 100) + '%)';
+      dots.forEach((d, j) => d.classList.toggle('on', j === i));
+      fire(i);
+    }
+    function reset() { clearInterval(timer); timer = setInterval(() => go(i + 1), 6000); }
+
+    document.getElementById('car-prev').addEventListener('click', () => { go(i - 1); reset(); });
+    document.getElementById('car-next').addEventListener('click', () => { go(i + 1); reset(); });
+    dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.i); reset(); }));
+
+    fire(0); reset();
+  })();
+</script>
+
+<%- include('partials/footer') %>
